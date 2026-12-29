@@ -1,0 +1,17 @@
+[project]
+name = "dino-game"
+version = "0.1.0"
+description = "Jogo do dino, o imbatível, o imparável."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.2.6",
+    "pygame>=2.6.1",
+    "torch>=2.14.1",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
