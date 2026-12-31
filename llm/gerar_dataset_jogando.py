@@ -18,7 +18,6 @@ class DataSet:
         obj_dist = 900
         obj_y = 0.0
 
-
         dino_y = estado_atual['dino']["y"]
         speed = estado_atual['speed']
 
@@ -26,8 +25,14 @@ class DataSet:
             obj_dist = estado_atual['obstacles'][0]['dx']
             obj_y = estado_atual['obstacles'][0]['y']
 
+        tecla = vocabulario.index('NADA')
 
-        estado_atual = [obj_dist, obj_y, dino_y, speed, ]
+        if estado_atual['keys']['K_UP']:
+            tecla = vocabulario.index('PULAR')
+        elif estado_atual['keys']['K_DOWN']:
+            tecla = vocabulario.index('ABAIXAR')
+
+        estado_atual = [obj_dist, obj_y, dino_y, speed, tecla]
         self.partida_atual.append(estado_atual)
 
     def controle(self,dino: Dino):
@@ -54,7 +59,7 @@ class DataSet:
         if dataset_file.exists():
             print(f"{dataset_file} substituirá o arquivo existente")
 
-        with open(dataset_file, "w", charset="utf-8s") as f:
+        with open(dataset_file, "w", encoding="utf-8") as f:
             json.dump({
                 'VOCAB': vocabulario,
                 'partidas': self.partidas,
